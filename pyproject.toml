@@ -1,0 +1,25 @@
+[project]
+name = "carrental"
+version = "0.1.0"
+description = "An AI assistant that handles customer chats for ACME Rent"
+requires-python = ">=3.14"
+dependencies = [
+    "dbmate-bin>=2.38.2",
+    "fastapi>=0.168.3",
+    "psycopg[binary,pool]>=3.3.10",
+    "uvicorn>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "testcontainers[postgres]>=4.15.0",
+]
+
+[tool.uv]
+exclude-newer = "7 days"

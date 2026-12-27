@@ -203,6 +203,14 @@ checks that it happened.
 - **pytest** for the rules, for the loop with a fake model, and for full
   conversations. A second agent plays the customer, and the test checks the
   state of the mock reservation system.
+- **psycopg 3** with an async connection pool, on Python 3.14 and Postgres 18.
+- **dbmate** applies the SQL files in `migrations/`. The assistant container
+  runs it before it starts, and the tests run the same command. It comes as the
+  `dbmate-bin` wheel, which holds dbmate's own release binary.
+- **testcontainers** gives each test run its own Postgres, so `uv run pytest`
+  is one command.
+- **A package must be 7 days old** before uv installs it. `pyproject.toml`
+  sets this, so the lockfile means the same on every machine.
 
 - Rejected: Go, because Presidio would need its own service. Flask, because it
   handles one request at a time per worker. Django, because it is more than an
@@ -215,7 +223,12 @@ checks that it happened.
   LangGraph, because our approval lives in code, not in a paused graph.
 - Rejected: DeepEval and promptfoo, because they judge the text and our main
   check is the reservation. Pydantic Evals joins if the report gets hard to read.
+- Rejected: our own migration runner, because we would have to maintain and
+  defend it. yoyo, because its last release was in August 2024. Alembic,
+  because it needs SQLAlchemy and we write plain SQL.
 - Cost: Pydantic AI hides the loop and changes fast.
+- Cost: `dbmate-bin` is repacked by a third party and `uv audit` cannot see
+  inside the binary. The lockfile pins its hash.
 
 ## 12. Model
 

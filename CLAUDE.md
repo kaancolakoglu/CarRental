@@ -22,6 +22,8 @@ In this repo these steps replace the global rule to show every edit in chat.
 4. Do not commit, push or add a dependency unless asked.
 5. If the spec is silent or contradicts itself, ask. Do not guess.
 6. A changed decision goes into `DECISIONS.md` in the same change.
+7. When you make a suggestion and I decide not to use it, add an entry to
+   `AGENT_LOG.md`: what you suggested, what I chose instead, and why.
 
 ## Commands
 
